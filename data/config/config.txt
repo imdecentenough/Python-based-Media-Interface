@@ -1,0 +1,7 @@
+screenWidth=1280
+debugKey=49276c6c20666f6c6c6f7720796f7520646f776e202774696c2074686520736f756e64206f66206d7920766f6963652077696c6c206861756e7420796f75
+screenHeight=720
+fullscreen=false
+mode=light
+canResize=false
+defaultMusicLocation=D:\Music\Artists
