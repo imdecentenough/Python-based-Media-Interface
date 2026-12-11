@@ -49,6 +49,12 @@ def returnConfigFromFile():
                         thisConfig.setDefault(subsplit[1])
                     else:
                         throwException("Value for defaultMusicLocation is invalid. ")
+                case "defaultFileType":
+                    leType = subsplit[1]
+                    if leType == "MP3" or leType == "WAV" or leType == "FLAC":
+                        thisConfig.setDefaultFileType(leType)
+                    else:
+                        thisConfig.setDefaultFileType("MP3")
 
         return thisConfig
     

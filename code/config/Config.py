@@ -9,6 +9,7 @@ class Config():
     debug:bool = False
     triedDebug:bool = False
     defaultMusicLocation:str 
+    defaultFileType:str
 
     # set methods
     def setWidth(self, w):
@@ -30,6 +31,7 @@ class Config():
             if (hextext == hex):
                 self.debug = True
             self.triedDebug = True
+    def setDefaultFileType(self, m): self.defaultFileType = m
     
     # def return methods
     def returnWidth(self):                  return self.screenWidth
@@ -38,6 +40,7 @@ class Config():
     def returnMode(self):                   return self.mode
     def returnDebug(self):                  return self.debug
     def returnDefaultMusicLocation(self):   return self.defaultMusicLocation
+    def returnDefaultFileType(self):        return self.defaultFileType
 
 
 
