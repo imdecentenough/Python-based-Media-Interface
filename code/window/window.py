@@ -6,17 +6,19 @@ import debug.debugMenuFunctions as debugMenuFunc
 from graphic.buttons import normalButton
 from graphic.label import normalLabel, boldLabel
 from pathlib import Path                    # So we can verify the user requested file is an actual file
-from . import fileDialog
+from . import fileDialog, folderDialog
 from parser import ImagePrimaryColourParser as DomColor
 import os, sys, math
 from audio.audioInstance import AudioInstance as audioInstance
 from PIL import Image, ImageTk
 import parser.albumArtParser as albumArtParser
+from dataStructure.audioQueue import audioQueue
 
 class Window:
     def __init__(self, config: Config, debugM: Messages):
         self.config = config
         self.root = tk.Tk()
+        self.currentQueue = audioQueue()
         self.lastLocation = config.returnDefaultMusicLocation()
         self.currentAudioInstance = audioInstance()
         self.debugM = debugM
@@ -101,18 +103,40 @@ class Window:
             self.currentAudioInstance = audioInstance()
             self.currentAudioInstance.createAudioInstance(filePath)
 
-            # updating labels
+            # If there is not a audio instance, use default data. 
+            if self.currentAudioInstance.isNone():
+                self.currentAudioInstance.title = filePath.name
+                self.currentAudioInstance.artist = "No Artist"
+                self.currentAudioInstance.album = "No Album"
+
+            # Adding song to queue
+            self.currentQueue.addToQueue(self.currentAudioInstance, filePath)
+            self.debugM.print(f"Added {self.currentAudioInstance.title} to queue.")
+
             self.trackTitleLabel.updateText(self.currentAudioInstance.title)
             self.trackArtistLabel.updateText(self.currentAudioInstance.artist)
             self.trackAlbumLabel.updateText(self.currentAudioInstance.returnAlbumAndYear())
 
             # updating image art
             albumArtPath = albumArtParser.extractAlbumArt(filePath, self.currentAudioInstance)
-            self.trackAlbumArt = self.setAlbumArt(albumArtPath)
-            self.trackAlbumArtLabel.config(image=self.trackAlbumArt)
+            if albumArtPath is None:
+                self.trackAlbumArt = self.setDefaultAlbumArtToMain()
+                self.resetColourTheme()
+            else:
+                self.trackAlbumArt = self.setAlbumArt(albumArtPath)
+                self.trackAlbumArtLabel.config(image=self.trackAlbumArt)
+                self.setColourTheme(albumArtPath)       # Changing backgrounds for everything (window, labels)
 
-            # Changing backgrounds for everything (window, labels)
-            self.setColourTheme(albumArtPath)
+    def openFolderButtonPressed(self):
+        self.debugM.print("Window: Open Folder Button was Pressed. ")
+        folderRequested = Path(folderDialog.openFolder(self))
+        print(folderRequested)
+
+    def resetColourTheme(self):
+        self.trackTitleLabel.configure(fg="black", bg="white")
+        self.trackArtistLabel.configure(fg="black", bg="white")
+        self.trackAlbumLabel.configure(fg="black", bg="white")
+        self.root.configure(bg="White")
 
 
     def setColourTheme(self, albumArtPath:str):
@@ -149,10 +173,26 @@ class Window:
     def initialiseFileMenu(self):
         menuBar = tk.Menu(self.root)
 
-        # File Menu
+            # File Menu:
+        # Open File
+        # Open Folder
+        # -----------
+        # Play Disc
+        # Extract Disc
+        # Burn to Disc
+        # -----------
+
+        # No asterix means button is operational. 
+        # One asterix (*) means button is not fully operational, but is in development. 
+        # Two asterix (**) means button does not work. 
+        
         fileMenuBar = tk.Menu(menuBar, tearoff=0)
         fileMenuBar.add_command(label="Open File", command=self.openFileButtonPressed)
-        fileMenuBar.add_command(label="Open Folder")
+        fileMenuBar.add_command(label="*Open Folder", command=self.openFolderButtonPressed)
+        fileMenuBar.add_separator()
+        fileMenuBar.add_command(label="**Play Disc")
+        fileMenuBar.add_command(label="**Extract Disc")
+        fileMenuBar.add_command(label="**Burn to Disc")
         fileMenuBar.add_separator()
         fileMenuBar.add_command(label="Exit", command=self.root.destroy)
         menuBar.add_cascade(label="File", menu=fileMenuBar)

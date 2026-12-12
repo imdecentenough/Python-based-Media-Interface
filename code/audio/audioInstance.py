@@ -53,6 +53,10 @@ class AudioInstance:
         ]
         return list
 
-
+    def isNone(self):
+        if self.album is None and self.artist is None and self.title is None:
+            return True
+        else:
+            return False
 
     
