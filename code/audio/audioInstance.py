@@ -35,6 +35,13 @@ class AudioInstance:
         print(self.title)
         print(self.artist)
 
+    def returnAlbumAndYear(self):
+        if self.year is None:
+            return self.album
+        else:
+            releaseYear = self.year.split("-")
+            return f"{self.album} ({releaseYear[0]})"
+
     def returnAllStringMetadata(self):
         list = [
             self.album,

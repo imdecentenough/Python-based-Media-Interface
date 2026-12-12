@@ -2,11 +2,15 @@
 import tkinter as tk
 from config.Config import Config
 from debug.debugMessages import Messages
+import debug.debugMenuFunctions as debugMenuFunc
 from graphic.buttons import normalButton
+from graphic.label import normalLabel, boldLabel
 from pathlib import Path                    # So we can verify the user requested file is an actual file
 from . import fileDialog
-import os
+import os, sys, math
 from audio.audioInstance import AudioInstance as audioInstance
+from PIL import Image, ImageTk
+import parser.albumArtParser as albumArtParser
 
 class Window:
     def __init__(self, config: Config, debugM: Messages):
@@ -26,12 +30,53 @@ class Window:
         #the file menu for the window
         self.root.config(menu=self.initialiseFileMenu())
 
-        #Open File Button
-        #self.openFileButton = normalButton( master=self.root,text="Open File",command=self.openFileButtonPressed)
-        #self.openFileButton.pack(pady=10)
+
+            # Images
+
+        # Album Image
+        
+        self.trackAlbumArt = self.setDefaultAlbumArtToMain()
+
+        # Label for Album Art
+        self.trackAlbumArtLabel = tk.Label(master=self.root, image=self.trackAlbumArt)
+        self.trackAlbumArtLabel.pack(anchor="w", padx=(20, 0))
+
+            # Labels
+
+        # Label for Track Name
+        self.trackTitleLabel = boldLabel(master=self.root, text="No Track Title")
+        self.trackTitleLabel.pack(anchor="w", padx=(20, 0))
+
+        # Label for Artist Name
+        self.trackArtistLabel = normalLabel(master=self.root, text="No Artist")
+        self.trackArtistLabel.pack(anchor="w", padx=(20, 0))
+
+        # Label for Album Name
+        self.trackAlbumLabel = normalLabel(master=self.root, text="No Album")
+        self.trackAlbumLabel.pack(anchor="w", padx=(20, 0))
+
 
     def run(self):
         self.root.mainloop()
+
+    def setDefaultAlbumArtToMain(self):
+        defaultAlbumArtPath = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2])) / "data" / "texture" / "defaultAlbumArt.png"
+        return self.setAlbumArt(defaultAlbumArtPath)
+
+    def setAlbumArt(self, path:Path):
+        if path.is_file():
+            self.debugM.print(f"Window: {path} exists and is found. ")
+            art = Image.open(path)
+            twoThirdsHeight = math.ceil((self.config.returnHeight() / 3 ) * 2)
+            art = art.resize((twoThirdsHeight, twoThirdsHeight), Image.Resampling.LANCZOS)
+            img = ImageTk.PhotoImage(art)
+            return img
+        else:
+            self.debugM.print("Window: Cannot find album art. ")
+
+    def setNewAlbumArtToMain(self, path):
+        newAlbumArtPath = albumArtParser.extractAlbumArt(path, self.currentAudioInstance)
+        return self.setAlbumArt(newAlbumArtPath)
 
     def openFileButtonPressed(self):
         self.debugM.print("Window: Open File Button was Pressed. ")
@@ -43,17 +88,46 @@ class Window:
             self.debugM.print(f"Window: file path is: {filePath}")
             self.currentAudioInstance = audioInstance()
             self.currentAudioInstance.createAudioInstance(filePath)
-            self.currentAudioInstance.printAllMetadata()
-        
+
+            # updating labels
+            self.trackTitleLabel.updateText(self.currentAudioInstance.title)
+            self.trackArtistLabel.updateText(self.currentAudioInstance.artist)
+            self.trackAlbumLabel.updateText(self.currentAudioInstance.returnAlbumAndYear())
+
+            # updating image art
+            
+            self.trackAlbumArt = self.setNewAlbumArtToMain(filePath)
+            self.trackAlbumArtLabel.config(image=self.trackAlbumArt)
+
 
     def initialiseFileMenu(self):
         menuBar = tk.Menu(self.root)
-        menuBar = tk.Menu(self.root)
+
+        # File Menu
         fileMenuBar = tk.Menu(menuBar, tearoff=0)
         fileMenuBar.add_command(label="Open File", command=self.openFileButtonPressed)
         fileMenuBar.add_command(label="Open Folder")
         fileMenuBar.add_separator()
         fileMenuBar.add_command(label="Exit", command=self.root.destroy)
         menuBar.add_cascade(label="File", menu=fileMenuBar)
+
+        # Debug Menu
+        if (self.debugM.enabled):
+            debugMenuBar = tk.Menu(menuBar, tearoff=0)
+
+            debugMenuBar.add_command(
+                label="Get Screen Size",
+                command=lambda: debugMenuFunc.returnCurrentScreenSize(self),
+            )
+
+            debugMenuBar.add_separator()
+
+            debugMenuBar.add_command(
+                label="Clear Cached Album Art",
+                command=lambda: debugMenuFunc.clearCachedAlbumArt(self.debugM),
+            )
+
+            menuBar.add_cascade(label="Debug", menu=debugMenuBar)
+
         return menuBar
 
