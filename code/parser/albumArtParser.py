@@ -20,7 +20,6 @@ def extractAlbumArt(path, AudioInstance:AudioInstance):
     if (outputPath.is_file() == True):
         return outputPath
 
-
     audio = File(path)
     imageData = None
     audioFileType = Path(path).suffix

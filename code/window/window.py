@@ -7,6 +7,7 @@ from graphic.buttons import normalButton
 from graphic.label import normalLabel, boldLabel
 from pathlib import Path                    # So we can verify the user requested file is an actual file
 from . import fileDialog
+from parser import ImagePrimaryColourParser as DomColor
 import os, sys, math
 from audio.audioInstance import AudioInstance as audioInstance
 from PIL import Image, ImageTk
@@ -74,10 +75,6 @@ class Window:
         else:
             self.debugM.print("Window: Cannot find album art. ")
 
-    def setNewAlbumArtToMain(self, path):
-        newAlbumArtPath = albumArtParser.extractAlbumArt(path, self.currentAudioInstance)
-        return self.setAlbumArt(newAlbumArtPath)
-
     def openFileButtonPressed(self):
         self.debugM.print("Window: Open File Button was Pressed. ")
         # this has the file path requested. 
@@ -95,10 +92,24 @@ class Window:
             self.trackAlbumLabel.updateText(self.currentAudioInstance.returnAlbumAndYear())
 
             # updating image art
-            
-            self.trackAlbumArt = self.setNewAlbumArtToMain(filePath)
+            albumArtPath = albumArtParser.extractAlbumArt(filePath, self.currentAudioInstance)
+            self.trackAlbumArt = self.setAlbumArt(albumArtPath)
             self.trackAlbumArtLabel.config(image=self.trackAlbumArt)
 
+            # Changing backgrounds for everything (window, labels)
+            self.setColourTheme(albumArtPath)
+
+
+    def setColourTheme(self, albumArtPath:str):
+        domColor = DomColor.getDomColor(albumArtPath)
+
+        # Determining if colour is best for white or black text.
+        # #4F4F4F is the best colour i would choose for white text. 
+
+        self.root.configure(bg=domColor)
+        self.trackTitleLabel.configure(bg=domColor)
+        self.trackAlbumLabel.configure(bg=domColor)
+        self.trackArtistLabel.configure(bg=domColor)
 
     def initialiseFileMenu(self):
         menuBar = tk.Menu(self.root)
