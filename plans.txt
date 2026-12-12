@@ -1,0 +1,22 @@
+To the right of the album art I'd like
+
+Button 1 (First from the top): Queue Button
+- Pressing this button reveals the queue, that is, all songs scheduled to play. 
+
+Button 2 (Second from the top): Library Button
+- Pressing this button reveals the user's library, which will present with these options:
+    - All songs
+    - Artists
+    - Albums
+    - Artist-Albums
+    - Year
+    - Genre
+
+Button 3 (Third from the top): Playlist Button
+- Pressing this button reveals the user's playlists, in either alphabetical order or most-played order. 
+
+Button 4 (Fourth from the top): Notes Button
+- Pressing this button reveals the notes tab, which allows the user to take notes about a song
+  for further reviewing or discussion. A checkbox above the text box should read 
+  ("Stop song once playing"), and when the currently playing song has finished, the song should
+  stop before advancing to the next in queue if the box is checked. 

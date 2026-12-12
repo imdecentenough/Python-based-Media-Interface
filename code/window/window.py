@@ -57,6 +57,20 @@ class Window:
         self.trackAlbumLabel = normalLabel(master=self.root, text="No Album")
         self.trackAlbumLabel.pack(anchor="w", padx=(20, 0))
 
+            # Buttons
+        
+        self.queueButton = normalButton(master=self.root, text="Queue")
+        self.queueButton.pack(pady=(2, 2))
+
+        self.libraryButton = normalButton(master=self.root, text="Library")
+        self.libraryButton.pack(pady=(2, 2))
+
+        self.playlistButton = normalButton(master=self.root, text="Playlists")
+        self.playlistButton.pack(pady=(2, 2))
+
+        self.notesButton = normalButton(master=self.root, text="Notes")
+        self.notesButton.pack(pady=(2, 2))
+
 
     def run(self):
         self.root.mainloop()
