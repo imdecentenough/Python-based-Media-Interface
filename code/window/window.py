@@ -17,6 +17,7 @@ class Window:
     def __init__(self, config: Config, debugM: Messages):
         self.config = config
         self.root = tk.Tk()
+        self.lastLocation = config.returnDefaultMusicLocation()
         self.currentAudioInstance = audioInstance()
         self.debugM = debugM
         self.root.title("SteelSound Interface")
@@ -40,7 +41,7 @@ class Window:
 
         # Label for Album Art
         self.trackAlbumArtLabel = tk.Label(master=self.root, image=self.trackAlbumArt)
-        self.trackAlbumArtLabel.pack(anchor="w", padx=(20, 0))
+        self.trackAlbumArtLabel.pack(anchor="w", padx=(20, 0), pady=(20, 0))
 
             # Labels
 
@@ -102,14 +103,34 @@ class Window:
 
     def setColourTheme(self, albumArtPath:str):
         domColor = DomColor.getDomColor(albumArtPath)
+        blackText:bool = True
 
         # Determining if colour is best for white or black text.
         # #4F4F4F is the best colour i would choose for white text. 
+
+        domColorRedHex = domColor[1:3]          # Red Values
+        domColorGreenHex = domColor[3:5]        # Green Values
+        domColorBlueHex = domColor[5:7]         # Blue Values
+
+
+        if (domColorRedHex[0].isdigit() and domColorGreenHex[0].isdigit() and domColorBlueHex[0].isdigit()):
+            if int(domColorGreenHex[0]) < 5 and int(domColorRedHex[0]) < 5 and int(domColorBlueHex[0]) < 5:
+                blackText = False
+
 
         self.root.configure(bg=domColor)
         self.trackTitleLabel.configure(bg=domColor)
         self.trackAlbumLabel.configure(bg=domColor)
         self.trackArtistLabel.configure(bg=domColor)
+
+        if blackText is False:
+            self.trackTitleLabel.configure(fg="white")
+            self.trackArtistLabel.configure(fg="white")
+            self.trackAlbumLabel.configure(fg="white")
+        else:
+            self.trackTitleLabel.configure(fg="black")
+            self.trackArtistLabel.configure(fg="black")
+            self.trackAlbumLabel.configure(fg="black")
 
     def initialiseFileMenu(self):
         menuBar = tk.Menu(self.root)
