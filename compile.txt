@@ -1,0 +1,3 @@
+run python -m auto_py_to_exe
+then move data into _internal
+
