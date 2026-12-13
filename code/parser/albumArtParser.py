@@ -14,7 +14,7 @@ def extractAlbumArt(path, AudioInstance:AudioInstance):
 
     # checks if the image already exists, and if so, return it. 
     hashValue = f"{AudioInstance.artist}{AudioInstance.album}"              # string format: artistNameAlbumName
-    hashValue = hashlib.sha256(hashValue.encode("utf-8")).hexdigest()       # hashes the string in sha256. same result each time. 
+    hashValue = hashlib.sha224(hashValue.encode("utf-8")).hexdigest()       # hashes the string in sha224. same result each time. 
     hashValue = f"{hashValue}.jpg"
     outputPath = Path(f"{outputPath}/{hashValue}")
     if (outputPath.is_file() == True):

@@ -13,6 +13,7 @@ from audio.audioInstance import AudioInstance as audioInstance
 from PIL import Image, ImageTk
 import parser.albumArtParser as albumArtParser
 from dataStructure.audioQueue import audioQueue
+from .textWindow import textWindow
 
 class Window:
     def __init__(self, config: Config, debugM: Messages):
@@ -33,8 +34,6 @@ class Window:
 
         #the file menu for the window
         self.root.config(menu=self.initialiseFileMenu())
-
-
             # Images
 
         # Album Image
@@ -191,7 +190,7 @@ class Window:
         fileMenuBar.add_command(label="*Open Folder", command=self.openFolderButtonPressed)
         fileMenuBar.add_separator()
         fileMenuBar.add_command(label="**Play Disc")
-        fileMenuBar.add_command(label="**Extract Disc")
+        fileMenuBar.add_command(label="**Extract Disc", command=self.extractDiscMenu)
         fileMenuBar.add_command(label="**Burn to Disc")
         fileMenuBar.add_separator()
         fileMenuBar.add_command(label="Exit", command=self.root.destroy)
@@ -216,4 +215,14 @@ class Window:
             menuBar.add_cascade(label="Debug", menu=debugMenuBar)
 
         return menuBar
+
+    def extractDiscMenu(self):
+
+        for widget in self.root.winfo_children():
+            if widget.widgetName != "menu":
+                widget.destroy()
+
+        newWindow = textWindow(message="message", title="testMessageWindow")
+        newWindow.run()
+
 
