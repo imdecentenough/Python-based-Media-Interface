@@ -1,5 +1,5 @@
-screenWidth=500
-screenHeight=500
+screenWidth=200
+screenHeight=350
 fullscreen=false
 mode=light
 canResize=false

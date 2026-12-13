@@ -3,8 +3,9 @@ import sys
 from debug.debugMessages import Messages as DebugM
 
 def returnCurrentScreenSize(window):
-   screenWidth = window.root.winfo_screenwidth()
-   screenHeight = window.root.winfo_screenheight()
+   window.root.update_idletasks()
+   screenWidth = window.root.winfo_width()
+   screenHeight = window.root.winfo_height()
    window.debugM.print(f"Current screen size: {screenWidth}x{screenHeight}")
 
 def clearCachedAlbumArt(debugM:DebugM):

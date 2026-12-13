@@ -33,7 +33,7 @@ class Window:
         self.root.geometry(dimensions)
 
         #the file menu for the window
-        self.root.config(menu=self.initialiseFileMenu())
+        self.root.config(menu=self.initialiseMenuBar())
             # Images
 
         # Album Image
@@ -42,36 +42,21 @@ class Window:
 
         # Label for Album Art
         self.trackAlbumArtLabel = tk.Label(master=self.root, image=self.trackAlbumArt)
-        self.trackAlbumArtLabel.pack(anchor="w", padx=(20, 0), pady=(20, 0))
+        self.trackAlbumArtLabel.pack(pady=(20, 0))
 
             # Labels
 
         # Label for Track Name
         self.trackTitleLabel = boldLabel(master=self.root, text="No Track Title")
-        self.trackTitleLabel.pack(anchor="w", padx=(20, 0))
+        self.trackTitleLabel.pack()
 
         # Label for Artist Name
         self.trackArtistLabel = normalLabel(master=self.root, text="No Artist")
-        self.trackArtistLabel.pack(anchor="w", padx=(20, 0))
+        self.trackArtistLabel.pack()
 
         # Label for Album Name
         self.trackAlbumLabel = normalLabel(master=self.root, text="No Album")
-        self.trackAlbumLabel.pack(anchor="w", padx=(20, 0))
-
-            # Buttons
-        
-        self.queueButton = normalButton(master=self.root, text="Queue")
-        self.queueButton.pack(pady=(2, 2))
-
-        self.libraryButton = normalButton(master=self.root, text="Library")
-        self.libraryButton.pack(pady=(2, 2))
-
-        self.playlistButton = normalButton(master=self.root, text="Playlists")
-        self.playlistButton.pack(pady=(2, 2))
-
-        self.notesButton = normalButton(master=self.root, text="Notes")
-        self.notesButton.pack(pady=(2, 2))
-
+        self.trackAlbumLabel.pack()
 
     def run(self):
         self.root.mainloop()
@@ -85,6 +70,8 @@ class Window:
             self.debugM.print(f"Window: {path} exists and is found. ")
             art = Image.open(path)
             twoThirdsHeight = math.ceil((self.config.returnHeight() / 3 ) * 2)
+            if twoThirdsHeight > self.config.returnWidth():
+                twoThirdsHeight = self.config.returnWidth() - 20
             art = art.resize((twoThirdsHeight, twoThirdsHeight), Image.Resampling.LANCZOS)
             img = ImageTk.PhotoImage(art)
             return img
@@ -151,7 +138,7 @@ class Window:
 
 
         if (domColorRedHex[0].isdigit() and domColorGreenHex[0].isdigit() and domColorBlueHex[0].isdigit()):
-            if int(domColorGreenHex[0]) < 5 and int(domColorRedHex[0]) < 5 and int(domColorBlueHex[0]) < 5:
+            if int(domColorGreenHex[0]) < 6 and int(domColorRedHex[0]) < 6 and int(domColorBlueHex[0]) < 6:
                 blackText = False
 
 
@@ -169,7 +156,7 @@ class Window:
             self.trackArtistLabel.configure(fg="black")
             self.trackAlbumLabel.configure(fg="black")
 
-    def initialiseFileMenu(self):
+    def initialiseMenuBar(self):
         menuBar = tk.Menu(self.root)
 
             # File Menu:
@@ -195,6 +182,19 @@ class Window:
         fileMenuBar.add_separator()
         fileMenuBar.add_command(label="Exit", command=self.root.destroy)
         menuBar.add_cascade(label="File", menu=fileMenuBar)
+
+            # Menu menu:
+        # Queue
+        # Library
+        # Playlist
+        # Notes
+        menuMenuBar = tk.Menu(menuBar, tearoff=0)
+        menuMenuBar.add_command(label="Now Playing")
+        menuMenuBar.add_command(label="Queue")
+        menuMenuBar.add_command(label="Library")
+        menuMenuBar.add_command(label="Playlist")
+        menuMenuBar.add_command(label="Notes")
+        menuBar.add_cascade(label="Menu", menu=menuMenuBar)
 
         # Debug Menu
         if (self.debugM.enabled):
