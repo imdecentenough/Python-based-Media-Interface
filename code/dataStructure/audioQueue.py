@@ -27,4 +27,7 @@ class audioQueue():
         for index, path in enumerate(self.audioPathQueue):
             print(f"{index}: {path}")
 
+    def returnAudioPathQueue(self):
+        return self.audioPathQueue
+
     

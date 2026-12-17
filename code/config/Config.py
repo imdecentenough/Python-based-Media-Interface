@@ -4,7 +4,7 @@ class Config():
     # objects
     screenWidth = 1920
     screenHeight = 1080
-    fullscreen = True
+    fullscreen = False
     mode = "dark"
     debug:bool = False
     triedDebug:bool = False

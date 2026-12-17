@@ -3,13 +3,14 @@ import tkinter as tk
 from config.Config import Config
 from debug.debugMessages import Messages
 import debug.debugMenuFunctions as debugMenuFunc
-from graphic.buttons import normalButton
 from graphic.label import normalLabel, boldLabel
+from graphic.slider import normalSlider
 from pathlib import Path                    # So we can verify the user requested file is an actual file
 from . import fileDialog, folderDialog
 from parser import ImagePrimaryColourParser as DomColor
 import os, sys, math
 from audio.audioInstance import AudioInstance as audioInstance
+from audio.musicPlayer import musicPlayer
 from PIL import Image, ImageTk
 import parser.albumArtParser as albumArtParser
 from dataStructure.audioQueue import audioQueue
@@ -19,18 +20,23 @@ class Window:
     def __init__(self, config: Config, debugM: Messages):
         self.config = config
         self.root = tk.Tk()
+
         self.currentQueue = audioQueue()
         self.lastLocation = config.returnDefaultMusicLocation()
         self.currentAudioInstance = audioInstance()
         self.debugM = debugM
         self.root.title("SteelSound Interface")
+        if self.config.returnFullscreen():
+            self.root.attributes("-fullscreen", True)
 
         # dimensions of screen
         width = self.config.returnWidth()
         height = self.config.returnHeight()
         dimensions = f"{width}x{height}"
+        
         self.debugM.print(f"Window: Opening at {dimensions}")
         self.root.geometry(dimensions)
+        #self.root.resizable(0,0)
 
         #the file menu for the window
         self.root.config(menu=self.initialiseMenuBar())
@@ -57,6 +63,12 @@ class Window:
         # Label for Album Name
         self.trackAlbumLabel = normalLabel(master=self.root, text="No Album")
         self.trackAlbumLabel.pack()
+
+        # volume slider
+        self.volumeSlider = normalSlider(master=self.root, length=float(self.config.returnWidth() / 2))
+
+        # Music Player - IMPORTANT! -
+        self.musicPlayer = musicPlayer(self.volumeSlider)
 
     def run(self):
         self.root.mainloop()
@@ -98,6 +110,8 @@ class Window:
             # Adding song to queue
             self.currentQueue.addToQueue(self.currentAudioInstance, filePath)
             self.debugM.print(f"Added {self.currentAudioInstance.title} to queue.")
+
+            self.musicPlayer.playSingleSong(file_path=filePath)
 
             self.trackTitleLabel.updateText(self.currentAudioInstance.title)
             self.trackArtistLabel.updateText(self.currentAudioInstance.artist)
@@ -146,15 +160,18 @@ class Window:
         self.trackTitleLabel.configure(bg=domColor)
         self.trackAlbumLabel.configure(bg=domColor)
         self.trackArtistLabel.configure(bg=domColor)
+        self.volumeSlider.configure(bg=domColor)
 
         if blackText is False:
             self.trackTitleLabel.configure(fg="white")
             self.trackArtistLabel.configure(fg="white")
             self.trackAlbumLabel.configure(fg="white")
+            self.volumeSlider.configure(fg="white")
         else:
             self.trackTitleLabel.configure(fg="black")
             self.trackArtistLabel.configure(fg="black")
             self.trackAlbumLabel.configure(fg="black")
+            self.volumeSlider.configure(fg="black")
 
     def initialiseMenuBar(self):
         menuBar = tk.Menu(self.root)
@@ -211,7 +228,6 @@ class Window:
                 label="Clear Cached Album Art",
                 command=lambda: debugMenuFunc.clearCachedAlbumArt(self.debugM),
             )
-
             menuBar.add_cascade(label="Debug", menu=debugMenuBar)
 
         return menuBar
@@ -221,6 +237,8 @@ class Window:
         for widget in self.root.winfo_children():
             if widget.widgetName != "menu":
                 widget.destroy()
+
+        self.root.geometry("400x300")
 
         newWindow = textWindow(message="message", title="testMessageWindow")
         newWindow.run()
