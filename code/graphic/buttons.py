@@ -32,3 +32,34 @@ class normalButton(tk.Button):
 
     def _on_leave(self, event):
         self.config(bg=self.default_bg)
+
+class driveSelectButtonSmall(tk.Button):
+    # for library page, selecting this opens the page for the drive song selection. 
+    def __init__(self, master, text, command=None, **kwargs):
+        super().__init__(
+            master,
+            text=text,
+            command=command,
+            bg="#000000",
+            fg="white",                       # text colour
+            activebackground="#4D4D4D",
+            activeforeground="#FFFFFF",         # colour to change to once clicked on
+            font=("Helvetica", 9, "bold"),
+            bd=0,
+            padx=5,
+            pady=5,
+            cursor="hand2",
+            **kwargs  # Allows passing extra standard tk.Button arguments if needed
+        )
+        self.default_bg = "#000000"
+        self.hover_bg = "#1B1B1B"              # color for hovering over the button
+
+        # Bind hover states internally
+        self.bind("<Enter>", self._on_enter)
+        self.bind("<Leave>", self._on_leave)
+
+    def _on_enter(self, event):
+        self.config(bg=self.hover_bg)
+
+    def _on_leave(self, event):
+        self.config(bg=self.default_bg)

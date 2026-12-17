@@ -9,6 +9,7 @@ from audio.audioInstance import AudioInstance           # holds metadata about a
 from audio.musicPlayer import musicPlayer
 import debug.debugMenuFunctions as debugMenuFunc        # allows debug specific functions to be run
 from window.page.nowPlayingPage import nowPlayingPage
+from window.page.libraryPage import libraryPage
 from pathlib import Path
 from . import fileDialog, folderDialog
 import sys
@@ -45,8 +46,10 @@ class Window:
         self.root.config(menu=self.initialiseMenuBar())
 
         # nowPlayingPage stuff
+        self.libraryPage = libraryPage(root=self.root, config=self.config)
         self.nowPlayingPage = nowPlayingPage(self.root, self.config)
         self.nowPlayingPage.displayPage()
+
 
         self.musicPlayer = musicPlayer(self.nowPlayingPage.returnVolumeSlider(), self.nowPlayingPage.returnSeekSlider())
 
@@ -119,10 +122,12 @@ class Window:
         self.nowPlayingPage.setColourTheme(blackText, domColor)
 
     def nowPlayingPage(self):
+        self.libraryPage.undisplayPage()
         self.nowPlayingPage.displayPage()
 
     def libraryPage(self):
         self.nowPlayingPage.undisplayPage()
+        self.libraryPage.displayPage()
 
     def initialiseMenuBar(self):
         menuBar = tk.Menu(self.root)

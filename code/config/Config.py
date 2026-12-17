@@ -10,6 +10,7 @@ class Config():
     triedDebug:bool = False
     defaultMusicLocation:str 
     defaultFileType:str
+    dominantColour:str
 
     # set methods
     def setWidth(self, w):
@@ -32,6 +33,7 @@ class Config():
                 self.debug = True
             self.triedDebug = True
     def setDefaultFileType(self, m): self.defaultFileType = m
+    def setDomColor(self, d:str):    self.dominantColour = d
     
     # def return methods
     def returnWidth(self):                  return self.screenWidth
@@ -41,7 +43,7 @@ class Config():
     def returnDebug(self):                  return self.debug
     def returnDefaultMusicLocation(self):   return self.defaultMusicLocation
     def returnDefaultFileType(self):        return self.defaultFileType
-
+    def returnDomColor(self):               return self.dominantColour
 
 
 
