@@ -6,12 +6,17 @@ from pathlib import Path
 from graphic.slider import normalSlider 
 
 class musicPlayer():
-    def __init__(self, slider:normalSlider):
+    def __init__(self, volumeSlider:normalSlider, seekSlider:normalSlider):
         self.audioPlayer = Player()
         self._playing:bool = False
-        self.volumeSlider:normalSlider = slider
+
+        self.volumeSlider:normalSlider = volumeSlider
         self.volumeSlider.setSlideCallback(self.onVolumeSlide)
         self.volumeFloat:float = 0.5
+
+        self.seekSlider:normalSlider = seekSlider
+        self.seekSlider.setSlideCallback(self.scrub)
+
         self.audioPlayer.setVolume(self.volumeFloat)
 
     def onVolumeSlide(self, value):
@@ -40,7 +45,7 @@ class musicPlayer():
         else:
             # resume the song
             self.audioPlayer.resumeSong()
-            self._playing = True
+            self._playing = True 
 
     def isCurrentlyPlaying(self):
         return self._playing
@@ -52,4 +57,13 @@ class musicPlayer():
         self.audioPlayer.clear()
         self.audioPlayer.enqueue(file_path=file_path)
         self.audioPlayer.resumeSong()
+
+    def scrub(self, value):
+        scrubSpot = float(value) / 100.0
+        self.audioPlayer.scrub(scrubSpot)
+
+    def onAudioSeekbarMovement(self, time:float, duration:float):
+        # time is the audio player's position in the song. 
+        toSetSeekbarTo:float = time / duration
+        self.seekSlider.set(toSetSeekbarTo)
     

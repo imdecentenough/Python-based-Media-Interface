@@ -8,7 +8,7 @@ import parser.ConfigParser as confPars   # config parser
 import debug.debugMessages as debug     # debug messages (if debug mode is set to ON, display debug messages. )
 import config.Config as conf
 import drives.driveChecker as driveCheck
-import window.window as window
+import window.displayWindow as window
 
 
 syscon:conf = confPars.returnConfigFromFile()

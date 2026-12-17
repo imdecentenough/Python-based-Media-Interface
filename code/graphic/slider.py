@@ -13,17 +13,18 @@ class normalSlider(tk.Scale):
         
     def __init__(self, master, length:float):
         self.slideCallback = None
+
         super().__init__(
             master=master, 
             from_=0,
             to=100,
             orient="horizontal",
             length=length,
-            tickinterval=20,
-            command=self.onSlide
+            tickinterval=0,
+            command=self.onSlide,
+            showvalue=False
         )
         self.set(50)
-        self.pack()
 
 
 

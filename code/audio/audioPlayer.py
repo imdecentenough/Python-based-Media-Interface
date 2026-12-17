@@ -33,6 +33,18 @@ class Player():
     def setVolume(self, vol:float):
         self.player.volume = vol
 
+    def scrub(self, scrubSpot:float):
+        # scrubspot is between 0.00 and 1.00
+        if self.player.source is None:
+            return
+
+        songDurationFloat = float(self.player.source.duration)
+        seekSpot = songDurationFloat * float(scrubSpot)
+        self.player.seek(seekSpot)
+
+    
+
+
 
 
     
