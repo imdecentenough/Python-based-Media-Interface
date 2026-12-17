@@ -11,10 +11,10 @@ class normalLabel(tk.Label):
             master, 
             text=text,
             fg="black",
-            font=("Helvetica", 11, "normal"),
+            font=("Helvetica", 20, "normal"),
             bd=0,
-            padx=20,
-            pady=10,
+            padx=0,
+            pady=0,
         )
 
     def updateText(self, text):
@@ -28,10 +28,10 @@ class boldLabel(tk.Label):
             master, 
             text=text,
             fg="black",
-            font=("Helvetica", 14, "bold"),
+            font=("Helvetica", 28, "bold"),
             bd=0,
-            padx=20,
-            pady=10,
+            padx=0,
+            pady=0,
         )
 
     def updateText(self, text):

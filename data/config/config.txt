@@ -1,6 +1,6 @@
-screenWidth=530
-screenHeight=240
-fullscreen=false
+screenWidth=1920
+screenHeight=1080
+fullscreen=true
 mode=light
 canResize=true
 defaultMusicLocation=D:\Music\Artists

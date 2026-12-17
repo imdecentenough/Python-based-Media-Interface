@@ -64,20 +64,20 @@ class nowPlayingPage():
             padx=(20, 6), pady=(20, 0)
         )
         self.trackTitleLabel.grid(
-            row=0, column=1, sticky="w", padx=(6, 5), pady=(20, 0)
+            row=3, column=1, sticky="w"
         )
         self.trackArtistLabel.grid(
-            row=1, column=1, sticky="w", padx=(6, 5)
+            row=4, column=1, sticky="w"
         )
         self.trackAlbumLabel.grid(
-            row=2, column=1, sticky="w", padx=(6, 5)
+            row=5, column=1, sticky="w"
         )
         self.volumeSlider.grid(
             row=4, column=0, sticky="nw",
             padx=(20, 6), pady=(20, 0)
         )
         self.seekSlider.grid(
-            row=4, column=1, sticky="ew", padx=(6, 10), pady=(10, 0)
+            row=7, column=1, sticky="ew", padx=(6, 10), pady=(10, 0)
         )
 
     def undisplayPage(self):

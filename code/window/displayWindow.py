@@ -10,6 +10,8 @@ from audio.musicPlayer import musicPlayer
 import debug.debugMenuFunctions as debugMenuFunc        # allows debug specific functions to be run
 from window.page.nowPlayingPage import nowPlayingPage
 from window.page.libraryPage import libraryPage
+from window.page.queuePage import queuePage
+from graphic.label import normalLabel
 from pathlib import Path
 from . import fileDialog, folderDialog
 import sys
@@ -47,6 +49,7 @@ class Window:
 
         # nowPlayingPage stuff
         self.libraryPage = libraryPage(root=self.root, config=self.config)
+        self.queuePage = queuePage(root=self.root, config=self.config)
         self.nowPlayingPage = nowPlayingPage(self.root, self.config)
         self.nowPlayingPage.displayPage()
 
@@ -123,11 +126,18 @@ class Window:
 
     def nowPlayingPage(self):
         self.libraryPage.undisplayPage()
+        self.queuePage.undisplayPage()
         self.nowPlayingPage.displayPage()
 
     def libraryPage(self):
         self.nowPlayingPage.undisplayPage()
+        self.queuePage.undisplayPage()
         self.libraryPage.displayPage()
+
+    def queuePage(self):
+        self.nowPlayingPage.undisplayPage()
+        self.libraryPage.undisplayPage()
+        self.queuePage.displayPage()
 
     def initialiseMenuBar(self):
         menuBar = tk.Menu(self.root)
@@ -163,7 +173,7 @@ class Window:
         # Notes
         menuMenuBar = tk.Menu(menuBar, tearoff=0)
         menuMenuBar.add_command(label="Now Playing", command=self.nowPlayingPage)
-        menuMenuBar.add_command(label="Queue")
+        menuMenuBar.add_command(label="Queue", command=self.queuePage)
         menuMenuBar.add_command(label="Library", command=self.libraryPage)
         menuMenuBar.add_command(label="Playlist")
         menuMenuBar.add_command(label="Notes")
